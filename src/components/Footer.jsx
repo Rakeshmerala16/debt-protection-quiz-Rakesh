@@ -1,0 +1,142 @@
+// Footer.jsx
+import React from "react";
+import { Link, NavLink } from "react-router-dom";
+
+function LockIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      className="text-brand-600"
+    >
+      <path
+        d="M17 10V8a5 5 0 1 0-10 0v2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1Zm-8 0V8a3 3 0 1 1 6 0v2H9Z"
+        fill="currentColor"
+      />
+    </svg>
+  );
+}
+
+export default function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="relative mt-14 text-slate-600">
+      {/* top accent line */}
+      <div className="h-[3px] w-full bg-gradient-to-r from-brand-500 via-emerald-500 to-sky-500" />
+
+      {/* disclaimer */}
+      <div className="bg-gradient-to-b from-white to-slate-50 border-t">
+        <div className="container-narrow py-6">
+          <div className="rounded-xl border bg-white/90 p-4 sm:p-5 shadow-sm">
+            <p className="text-xs sm:text-sm leading-relaxed">
+              <strong className="font-extrabold text-slate-900">
+                Disclaimer:
+              </strong>
+              <span className="mx-1" />
+              <a
+                href="https://debtprotection.org"
+                className="underline decoration-brand-500 underline-offset-2 hover:text-brand-700"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                debtprotection.org
+              </a>{" "}
+              is a privately owned marketing website and is not affiliated with
+              or endorsed by any government agency, lender, or loan servicer. We
+              are not a debt settlement company, lender, or loan servicer. Our
+              role is to connect individuals with trusted partners who may
+              provide options for debt relief or consolidation based on
+              individual qualifications.{" "}
+              <strong className="font-semibold text-slate-900">
+                Results may vary
+              </strong>{" "}
+              and are not guaranteed. Program availability and eligibility may
+              vary by state.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      {/* main footer */}
+      <div className="bg-slate-50 border-t">
+        <div className="container-narrow py-8">
+          <div className="grid gap-6 md:gap-4 md:grid-cols-[auto_1fr_auto] items-center">
+            {/* brand */}
+            <div className="justify-self-center md:justify-self-start">
+              <Link
+                to="/"
+                title="debtprotection.org"
+                className="inline-flex items-center gap-2"
+              >
+                <img
+                  src="./images/debt_protection.png"
+                  alt="Debt Protection"
+                  className="w-[160px] md:w-[170px] h-auto"
+                />
+              </Link>
+              <div className="mt-2 hidden md:flex items-center gap-2 text-xs font-medium text-slate-500">
+                <span className="inline-flex items-center gap-1 px-2 py-1 rounded-lg border bg-white">
+                  <LockIcon />
+                  <span className="text-slate-700">Secure & Private</span>
+                </span>
+              </div>
+            </div>
+
+            {/* nav */}
+            <nav className="justify-self-center">
+              <ul className="flex flex-wrap items-center gap-4 sm:gap-6 text-sm font-semibold">
+                <li>
+                  <NavLink
+                    to="/privacyPolicy"
+                    className="hover:text-brand-700 hover:underline underline-offset-4"
+                  >
+                    Privacy Policy
+                  </NavLink>
+                </li>
+                <li className="hidden sm:block text-slate-300">•</li>
+                <li>
+                  <NavLink
+                    to="/termsOfUse"
+                    className="hover:text-brand-700 hover:underline underline-offset-4"
+                  >
+                    Terms of Use
+                  </NavLink>
+                </li>
+              </ul>
+            </nav>
+
+            {/* copyright */}
+            <div className="justify-self-center md:justify-self-end text-center">
+              <p className="text-xs sm:text-sm">
+                &copy; {year}{" "}
+                <span className="font-semibold">debtprotection.org</span> · All
+                Rights Reserved
+              </p>
+              {/* mini badge on small screens */}
+              <div className="mt-2 md:hidden inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500 px-2 py-1 rounded-lg border bg-white">
+                <LockIcon />
+                <span className="text-slate-700">Secure & Private</span>
+              </div>
+            </div>
+          </div>
+
+          {/* tiny bottom bar */}
+          <div className="mt-6 pt-6 border-t text-center">
+            <p className="text-[11px] sm:text-xs text-slate-500">
+              Need help?{" "}
+              <a
+                href="#quiz"
+                className="font-semibold text-brand-700 hover:underline"
+              >
+                Check eligibility now
+              </a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
